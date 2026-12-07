@@ -8,7 +8,9 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --ssr scripts/prerender.tsx --outDir .prerender --emptyOutDir && node .prerender/prerender.js && node scripts/postbuild.mjs && node scripts/doomlint.mjs dist --fail-on high && node scripts/a11y.mjs dist --fail-on high && node scripts/contrast.mjs && node scripts/overflow.mjs && node scripts/verify-publish.mjs",
+    "build": "tsc --noEmit && vite build && vite build --ssr scripts/prerender.tsx --outDir .prerender --emptyOutDir && node .prerender/prerender.js && node scripts/postbuild.mjs && node scripts/doomlint.mjs dist --fail-on high && node scripts/a11y.mjs dist --fail-on high && node scripts/rendered-extractability.mjs dist --fail-on high && node scripts/contrast.mjs && node scripts/overflow.mjs && node scripts/verify-publish.mjs",
+    "rendered": "node scripts/rendered-extractability.mjs dist --fail-on high",
+    "rendered:self-test": "node scripts/rendered-extractability.mjs --self-test",
     "preview": "vite preview",
     "smoke": "vite build --ssr scripts/smoke.tsx --outDir .smoke --emptyOutDir && node .smoke/smoke.js",
     "guard": "node scripts/verify-publish.mjs",

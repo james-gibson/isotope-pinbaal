@@ -128,9 +128,40 @@ export function MotionBeam(props: ComponentProps<typeof BorderBeam>) {
   return <BorderBeam {...props} />
 }
 
-/** A number that counts only when counting is welcome. */
-export function MotionTicker({ value, duration = 1100 }: { value: number; duration?: number }) {
+/**
+ * A number that counts only when counting is welcome.
+ *
+ * The value is rendered into the server output before hydration. The animated
+ * ticker starts from zero, so using it for an authoritative stat made the
+ * no-script page claim `0` for every count. `animate` is therefore opt-in and
+ * limited to catalogue samples; real facts stay in the rendered document.
+ */
+export function MotionTicker({
+  value,
+  duration = 1100,
+  animate = false,
+}: {
+  value: number
+  duration?: number
+  animate?: boolean
+}) {
   const { mode } = useMotion()
-  if (mode === 'still') return <>{value}</>
+  const [canAnimate, setCanAnimate] = useState(false)
+
+  useEffect(() => {
+    setCanAnimate(animate && mode !== 'still')
+  }, [animate, mode])
+
+  if (!canAnimate) {
+    return (
+      <span
+        className="number-ticker inline-block text-black tabular-nums dark:text-white"
+        data-rendered-value={value}
+      >
+        {value}
+      </span>
+    )
+  }
+
   return <NumberTicker value={value} duration={duration} />
 }
