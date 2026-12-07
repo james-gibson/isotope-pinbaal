@@ -27,6 +27,7 @@ export function Home() {
   const facts = [
     { k: 'Pages', v: PAGES.length },
     { k: 'Sections', v: SECTIONS.length },
+    // Four pages under Missing: three open pieces plus the traps page.
     { k: 'Missing pieces', v: 3 },
   ]
 
@@ -71,10 +72,10 @@ export function Home() {
                   </GradientButton>
                 )}
                 <Link
-                  to="/missing/precedence"
+                  to="/missing/absence-proof"
                   className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-cream"
                 >
-                  the missing pieces
+                  the proof of absence
                 </Link>
               </div>
             </MotionReveal>
@@ -112,7 +113,7 @@ export function Home() {
       <section className="border-b border-line/70 bg-surface/30">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-3 gap-6 px-5 py-10 sm:px-8">
           {facts.map((fact) => (
-            <div key={fact.k}>
+            <div key={fact.k} data-fact={fact.k}>
               <p className="font-mono text-3xl font-semibold text-cream sm:text-4xl">
                 <MotionTicker value={fact.v} />
               </p>

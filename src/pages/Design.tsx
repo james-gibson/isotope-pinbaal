@@ -156,10 +156,10 @@ export function Design() {
           title="NumberTicker"
           library="fancy-ui-react · text"
           props="value · duration"
-          note="Counts up when a stat scrolls into view."
+          note="Counts up when a stat scrolls into view. Homepage facts render in the build; this catalogue sample is the animated form."
         >
           <p className="font-mono text-3xl text-cream">
-            <MotionTicker value={42} />
+            <MotionTicker value={42} animate />
             <span className="ml-2 text-sm text-muted">the shared origin</span>
           </p>
         </Sample>
